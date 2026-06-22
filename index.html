@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Service Premium Portal</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS THEME: BLUE & BLACK --- */
+        :root {
+            --bg-black: #0b0f19;
+            --card-black: #111827;
+            --primary-blue: #2563eb;
+            --neon-blue: #3b82f6;
+            --text-light: #f3f4f6;
+            --text-gray: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            background-color: var(--card-black);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary-blue);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--neon-blue);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+
+        nav a:hover, .active-nav {
+            color: var(--neon-blue);
+        }
+
+        .user-badge {
+            background: #1e293b;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            border: 1px solid var(--primary-blue);
+        }
+
+        /* --- SEARCH & HERO SECTION --- */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, var(--card-black) 0%, var(--bg-black) 100%);
+        }
+
+        .membership-status-bar {
+            background: #7f1d1d;
+            color: #fca5a5;
+            padding: 10px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .membership-status-bar.active {
+            background: #064e3b;
+            color: #6ee7b7;
+        }
+
+        .search-container {
+            margin-top: 20px;
+        }
+
+        .search-bar {
+            width: 100%;
+            max-width: 600px;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 2px solid var(--primary-blue);
+            background-color: var(--card-black);
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            padding: 20px 5%;
+        }
+
+        .section-title {
+            margin: 20px 0;
+            font-size: 22px;
+            border-left: 4px solid var(--neon-blue);
+            padding-left: 10px;
+        }
+
+        /* --- SERVICE CARDS GRID --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background-color: var(--card-black);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .service-card i {
+            font-size: 40px;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 15px;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-link:hover {
+            background-color: #1d4ed8;
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #ef4444;
+            font-size: 16px;
+        }
+
+        /* --- WALLET & PAYMENT PAGE / MODAL --- */
+        .page {
+            display: none;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        .wallet-card {
+            background: linear-gradient(135deg, var(--card-black) 0%, #1e293b 100%);
+            border: 2px solid var(--primary-blue);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .balance {
+            font-size: 36px;
+            font-weight: bold;
+            color: #10b981;
+            margin: 15px 0;
+        }
+
+        .qr-section {
+            background: white;
+            padding: 15px;
+            display: inline-block;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .qr-section img {
+            width: 200px;
+            height: 200px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 15px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .status-pending { background: #b45309; color: #fef3c7; }
+        .status-success { background: #047857; color: #d1fae5; }
+
+        /* --- LOGIN / REGISTER --- */
+        .auth-container {
+            max-width: 400px;
+            margin: 50px auto;
+            background: var(--card-black);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-gray);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-black);
+            border: 1px solid #3b82f6;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--card-black);
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            border-top: 1px solid #1e293b;
+            color: var(--text-gray);
+        }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            nav a {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <div class="logo"><i class="fa-solid fa-layer-group"></i> ServiceHub</div>
+        <nav>
+            <a onclick="switchPage('home')" id="nav-home" class="active-nav">Home</a>
+            <a onclick="switchPage('wallet')" id="nav-wallet">Wallet & Membership</a>
+            <a onclick="switchPage('login')" id="nav-login">Login/Register</a>
+            <a onclick="switchPage('admin')" id="nav-admin">Admin Panel</a>
+        </nav>
+        <div class="user-badge" id="userBadge">Guest User</div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active-page">
+        <div class="hero">
+            <div id="membershipStatus" class="membership-status-bar">
+                <i class="fa-solid fa-lock"></i> Membership Inactive! Activate @ ₹199 to unlock 1000+ Services.
+            </div>
+            <h1>सारी सरकारी व डिजिटल सेवाएं एक ही जगह</h1>
+            <p style="color: var(--text-gray); margin-top: 10px;">PAN, RC Print, Aadhaar, Driving License, Courier & More</p>
+            
+            <div class="search-container">
+                <input type="text" id="searchBar" class="search-bar" placeholder="अपनी पसंदीदा सर्विस खोजें (जैसे: PAN Card, RC Print...)" onkeyup="filterServices()">
+            </div>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title">Premium Categories & Services (1000+ Services Available)</h2>
+            <div class="services-grid" id="servicesGrid">
+                <!-- JavaScript automatically will populate 1000+ dummy/real services here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- WALLET & MEMBERSHIP PAGE -->
+    <div id="page-wallet" class="page">
+        <div class="container">
+            <div class="wallet-card">
+                <h2>Membership Activation Dashboard</h2>
+                <p style="color: var(--text-gray); margin-top: 5px;">प्रीमियम सेवाओं को लाइफटाइम उपयोग करने के लिए</p>
+                
+                <div class="balance">Activation Fee: ₹199 Only</div>
+                
+                <button class="btn-submit" onclick="generateQR()" style="margin-bottom: 20px;">Activate Via UPI QR</button>
+                
+                <div id="qrContainer" style="display: none;">
+                    <p style="margin-bottom: 10px; color: #f59e0b;">इस QR कोड को किसी भी UPI App (PhonePe/GooglePay) से स्कैन करें</p>
+                    <div class="qr-section">
+                        <!-- Simulated QR Code Dynamic Generation -->
+                        <img id="qrImage" src="" alt="UPI QR Code">
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <span class="status-badge status-pending" id="payStatus"><i class="fa-solid fa-spinner fa-spin"></i> Waiting for Payment Status...</span>
+                    </div>
+                    <button class="btn-submit" onclick="simulateSuccess()" style="margin-top: 15px; background: #10b981;">Simulate Success (Test Request)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN / REGISTER PAGE -->
+    <div id="page-login" class="page">
+        <div class="auth-container">
+            <h2 style="text-align: center; margin-bottom: 20px;">User Login / Signup</h2>
+            <div class="form-group">
+                <label>Mobile Number / Email</label>
+                <input type="text" id="authInput" class="form-control" placeholder="Enter Mobile or Email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" class="form-control" placeholder="******">
+            </div>
+            <button class="btn-submit" onclick="handleAuth()">Login / Register</button>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="page-admin" class="page">
+        <div class="container">
+            <h2 class="section-title">Admin Management Console</h2>
+            <div class="wallet-card" style="max-width: 100%; text-align: left;">
+                <h3>Quick Controls</h3>
+                <hr style="border: 1px solid #1e293b; margin: 15px 0;">
+                <p><strong>1. Bypass Membership Lock (For Testing):</strong></p>
+                <button class="btn-submit" onclick="toggleAdminMembership()" style="width: auto; margin-top: 10px; background: #6d28d9;">Toggle Global Premium Access</button>
+                
+                <div style="margin-top: 30px;">
+                    <h3>Partner Website & Service Link Configuration</h3>
+                    <p style="color: var(--text-gray); font-size: 14px;">यहाँ से आप अपनी अधिकृत वेबसाइट या पार्टनर लिंक्स को मैनेज कर सकते हैं।</p>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <label>Service Name</label>
+                        <input type="text" id="admName" class="form-control" placeholder="e.g., Authorized Pan Portal">
+                    </div>
+                    <div class="form-group">
+                        <label>Partner Target URL</label>
+                        <input type="text" id="admUrl" class="form-control" placeholder="https://yourpartnerwebsite.com">
+                    </div>
+                    <button class="btn-submit" onclick="addNewService()" style="width: auto;">Add New Verified Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 ServiceHub Digital Portal. All Rights Reserved. Powered by Authorized Partner Networks.</p>
+    </footer>
+
+    <!-- --- JAVASCRIPT LOGIC --- -->
+    <script>
+        // Global State
+        let isMembershipActive = false;
+        let userData = { loggedIn: false, name: "Guest User" };
+
+        // Sample Service Base Data (Which we expand to 1000+ items seamlessly)
+        const categories = ["Government", "Ration Card", "Vehicle RC", "Pan Card", "Admit Card", "Courier Status", "Logistics", "Digital Print"];
+        const servicesDatabase = [
+            { name: "Instant E-PAN Download", cat: "Pan Card", icon: "fa-id-card", link: "https://www.onlineservices.nsdl.com/" },
+            { name: "Vehicle RC Print Portal", cat: "Vehicle RC", icon: "fa-car", link: "https://parivahan.gov.in/" },
+            { name: "Ration Card Download Status", cat: "Ration Card", icon: "fa-file-invoice", link: "#" },
+            { name: "DTDC Courier Consignment Label", cat: "Courier Status", icon: "fa-box", link: "https://www.dtdc.in/" },
+            { name: "Admit Card Portal (All India)", cat: "Admit Card", icon: "fa-graduation-cap", link: "#" },
+            { name: "Passport Photo Auto-Crop Tool", cat: "Digital Print", icon: "fa-camera", link: "#" },
+            { name: "Driving License Online Print", cat: "Vehicle RC", icon: "fa-address-card", link: "#" },
+            { name: "Voter ID Correction Utility", cat: "Government", icon: "fa-check-to-slot", link: "#" }
+        ];
+
+        // Automatically Generate 1000+ Services data structure for stress-free performance
+        let full1000Services = [...servicesDatabase];
+        for (let i = 1; i <= 1000; i++) {
+            let randomBase = servicesDatabase[Math.floor(Math.random() * servicesDatabase.length)];
+            full1000Services.push({
+                name: `${randomBase.name} (Sub-Type ${i})`,
+                cat: randomBase.cat,
+                icon: randomBase.icon,
+                link: randomBase.link
+            });
+        }
+
+        // Initialize App
+        window.onload = function() {
+            renderServices(full1000Services);
+        };
+
+        // Navigation Page Switcher
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active-page'));
+            document.querySelectorAll('nav a').forEach(nav => nav.classList.remove('active-nav'));
+            
+            document.getElementById(`page-${pageId}`).classList.add('active-page');
+            document.getElementById(`nav-${pageId}`).classList.add('active-nav');
+            window.scrollTo(0,0);
+        }
+
+        // Render Service Cards on Screen
+        function renderServices(dataList) {
+            const grid = document.getElementById("servicesGrid");
+            grid.innerHTML = "";
+            
+            dataList.forEach(srv => {
+                const card = document.createElement("div");
+                card.className = "service-card";
+                card.innerHTML = `
+                    ${!isMembershipActive ? '<i class="fa-solid fa-lock lock-icon"></i>' : ''}
+                    <i class="fa-solid ${srv.icon}"></i>
+                    <h3>${srv.name}</h3>
+                    <p>Category: ${srv.cat}</p>
+                    <a class="btn-link" onclick="handleServiceClick('${srv.link}')">Open Service</a>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Handle Service Redirection and Lock Rule
+        function handleServiceClick(url) {
+            if (!isMembershipActive) {
+                alert("⛔ Access Denied!\nयह एक प्रीमियम सर्विस है। कृपया पहले ₹199 की मेंबरशिप सक्रिय करें।");
+                switchPage('wallet');
+            } else {
+                if(url === "#") {
+                    alert("✅ Membership Active: लिंक सफलतापूर्वक कनेक्ट हो गया है।");
+                } else {
+                    window.open(url, '_blank');
+                }
+            }
+        }
+
+        // Filter / Search Logic
+        function filterServices() {
+            const query = document.getElementById("searchBar").value.toLowerCase();
+            const filtered = full1000Services.filter(s => 
+                s.name.toLowerCase().includes(query) || s.cat.toLowerCase().includes(query)
+            );
+            renderServices(filtered.slice(0, 50)); // Optimization: Render top 50 matches for instant speed
+        }
+
+        // Generate Dynamic UPI QR Code for ₹199
+        function generateQR() {
+            const upiId = "yourbusiness@upi"; // Replace with your real UPI ID
+            const amount = "199.00";
+            const name = "ServiceHub Portal Activation";
+            const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(name)}&am=${amount}&cu=INR`;
+            
+            // Generate standard dynamic API QR URL
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
+            
+            document.getElementById("qrImage").src = qrApiUrl;
+            document.getElementById("qrContainer").style.display = "block";
+        }
+
+        // Simulation for successful dynamic webhook payment status
+        function simulateSuccess() {
+            const statusEl = document.getElementById("payStatus");
+            statusEl.className = "status-badge status-success";
+            statusEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> Payment Received Successfully!`;
+            
+            // Set membership to active
+            isMembershipActive = true;
+            
+            // Update Top Notification Banner
+            const banner = document.getElementById("membershipStatus");
+            banner.className = "membership-status-bar active";
+            banner.innerHTML = `<i class="fa-solid fa-circle-check"></i> Premium Membership Active (₹199 Plan)`;
+            
+            // Re-render cards to eliminate padlock icons
+            renderServices(full1000Services.slice(0, 40));
+            alert("🎉 बधाई हो! आपकी ₹199 की प्रीमियम सदस्यता एक्टिव हो गई है। सभी 1000+ लिंक अब अनलॉक हैं।");
+            switchPage('home');
+        }
+
+        // Mock Authentication
+        function handleAuth() {
+            const val = document.getElementById("authInput").value;
+            if(!val) return alert("कृपया मोबाइल नंबर या ईमेल दर्ज करें");
+            
+            userData.loggedIn = true;
+            userData.name = val;
+            document.getElementById("userBadge").innerText = `👤 ${val}`;
+            alert("✅ Login Successful!");
+            switchPage('home');
+        }
+
+        // Admin functionality to inject customized vendor URL links
+        function addNewService() {
+            const name = document.getElementById("admName").value;
+            const url = document.getElementById("admUrl").value;
+            
+            if(!name || !url) return alert("कृपया सभी कॉलम भरें");
+            
+            // Insert at beginning of array
+            full1000Services.unshift({
+                name: name,
+                cat: "Authorized Partner Service",
+                icon: "fa-handshake-angle",
+                link: url
+            });
+            
+            alert(`Successfully added custom partner website: ${name}`);
+            renderServices(full1000Services.slice(0, 40));
+            switchPage('home');
+        }
+
+        // Admin switch for fast developer review
+        function toggleAdminMembership() {
+            isMembershipActive = !isMembershipActive;
+            simulateSuccess();
+        }
+    </script>
+</body>
+</html>
